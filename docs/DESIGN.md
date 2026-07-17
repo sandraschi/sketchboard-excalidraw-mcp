@@ -62,6 +62,18 @@ and at least three community forks. `sketchboard-excalidraw-mcp` was picked
 to stay distinguishable for directory submissions (Glama, LobeHub, etc.)
 while still being findable by search.
 
+## Open questions before day 2 (from peer review, see docs/DS4_ASSESSMENT.md)
+
+- **Node sidecar for the canvas server**: lesleslie's fork ships the canvas
+  server as TypeScript/Node. The fleet Tauri standard bundles backends via
+  `bundle.resources` (PyInstaller), not `externalBin`/Node sidecars. If the
+  canvas bridge stays Node when it's ported, it needs a prebuilt binary or
+  bundled `node_modules` - unresolved, decide before porting the bridge.
+- **Fork drift**: lesleslie has drifted from upstream `yctimlin/mcp_excalidraw`
+  (see Merge architecture above). Diff the two before building on lesleslie's
+  canvas bridge code, and record the delta in `docs/FORK_DIFF.md` so day-2
+  work isn't building on an unexamined divergence.
+
 ## Build plan (realistic AI-assisted timeline)
 
 - **Day 1** (this scaffold): fork/merge lesleslie as base, fleet

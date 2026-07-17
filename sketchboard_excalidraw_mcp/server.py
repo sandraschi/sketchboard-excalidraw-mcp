@@ -7,13 +7,18 @@ Day 1 scaffold. Real work landing across the plan:
   - Day 3: Tauri/NSIS desktop app, docs, demo GIF.
 
 Nothing in this file claims to render, convert, or persist anything yet. Tools that are not
-real are registered with an explicit not_implemented result, per fleet Implementation Honesty
-Standard, not silently mocked.
+real return an explicit not_implemented error contract (success=False, error_type set,
+recovery_options), per fleet Implementation Honesty Standard - not a silent no-op.
 """
 
 from __future__ import annotations
 
+from typing import Annotated
+
 from fastmcp import FastMCP
+from pydantic import Field
+
+_READ_ONLY = {"readonly": True}
 
 mcp = FastMCP(
     name="sketchboard-excalidraw-mcp",
@@ -25,12 +30,28 @@ mcp = FastMCP(
 )
 
 
-@mcp.tool()
+def _not_implemented(reason: str) -> dict:
+    """Shared not_implemented error contract - see TOOL_DESIGN_STANDARDS.md #10."""
+    return {
+        "success": False,
+        "error": reason,
+        "error_type": "not_implemented",
+        "suggestions": ["See docs/DESIGN.md for the day 2/3 build plan."],
+    }
+
+
+@mcp.tool(annotations=_READ_ONLY)
 def status() -> dict:
     """Report server identity and which capability groups are wired up yet.
 
-    This is the one real tool in the day-1 scaffold. Everything else below
-    is registered but returns not_implemented until day 2/3 work lands.
+    This is the one real tool in the day-1 scaffold - everything else is
+    registered but returns an explicit not_implemented result.
+
+    ## Return Format
+    {"server": str, "version": str, "capabilities": dict[str, str]}
+
+    ## Examples
+    status()
     """
     return {
         "server": "sketchboard-excalidraw-mcp",
@@ -46,45 +67,54 @@ def status() -> dict:
 
 
 @mcp.tool()
-def render_svg(elements_json: str, output_path: str) -> dict:
+def render_svg(
+    elements_json: Annotated[str, Field(description="Excalidraw elements as a JSON array string.")],
+    output_path: Annotated[str, Field(description="Path to write the output SVG file.")],
+) -> dict:
     """Render Excalidraw element JSON to SVG via headless Chromium (Playwright).
 
     NOT IMPLEMENTED YET. Day 2 work: port bassimeledath's warm-Chromium
     exportToSvg approach into sketchboard_excalidraw_mcp/render.py using a
     locally vendored excalidraw JS bundle (no CDN dependency at runtime).
+
+    ## Return Format
+    {"success": False, "error": str, "error_type": "not_implemented", "suggestions": list[str]}
     """
-    return {
-        "status": "not_implemented",
-        "reason": "Headless render pipeline lands day 2 (see docs/DESIGN.md).",
-    }
+    return _not_implemented("Headless render pipeline lands day 2 (see docs/DESIGN.md).")
 
 
 @mcp.tool()
-def mermaid_to_excalidraw(mermaid_source: str, output_path: str) -> dict:
+def mermaid_to_excalidraw(
+    mermaid_source: Annotated[str, Field(description="Mermaid diagram source text.")],
+    output_path: Annotated[str, Field(description="Path to write the converted/rendered output.")],
+) -> dict:
     """Convert a Mermaid diagram to Excalidraw elements and optionally render it.
 
     NOT IMPLEMENTED YET. Planned to wrap the official
     @excalidraw/mermaid-to-excalidraw npm package via a small Node/Bun
     shim rather than reimplementing Mermaid parsing.
+
+    ## Return Format
+    {"success": False, "error": str, "error_type": "not_implemented", "suggestions": list[str]}
     """
-    return {
-        "status": "not_implemented",
-        "reason": "Wraps @excalidraw/mermaid-to-excalidraw, not yet wired.",
-    }
+    return _not_implemented("Wraps @excalidraw/mermaid-to-excalidraw, not yet wired.")
 
 
 @mcp.tool()
-def batch_render(repo_list_path: str, output_dir: str) -> dict:
+def batch_render(
+    repo_list_path: Annotated[str, Field(description="Path to a text file listing one repo per line.")],
+    output_dir: Annotated[str, Field(description="Directory to write rendered diagrams into.")],
+) -> dict:
     """Batch-render README diagrams across a list of fleet repos.
 
     NOT IMPLEMENTED YET. Day 2/3 work: browser-context pool over the one
     warm Chromium instance (not one page reused sequentially), so a
     200-repo run doesn't serialize behind a single tab.
+
+    ## Return Format
+    {"success": False, "error": str, "error_type": "not_implemented", "suggestions": list[str]}
     """
-    return {
-        "status": "not_implemented",
-        "reason": "Batch render queue lands after single-render path is proven.",
-    }
+    return _not_implemented("Batch render queue lands after single-render path is proven.")
 
 
 def main() -> None:
