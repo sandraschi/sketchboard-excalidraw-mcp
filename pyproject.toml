@@ -7,7 +7,7 @@ requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Sandra Schi" }]
 dependencies = [
-    "fastmcp>=3.2.0,<4",
+    "fastmcp>=3.4.4,<4",
     "prefab-ui",
     "starlette",
     "uvicorn",
@@ -35,3 +35,8 @@ packages = ["sketchboard_excalidraw_mcp"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.6.0",
+]

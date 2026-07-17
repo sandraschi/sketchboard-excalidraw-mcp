@@ -1,4 +1,4 @@
-# AGENTS.md - sketchboard-excalidraw-mcp
+# CLAUDE.md - sketchboard-excalidraw-mcp
 # Generated: 2026-07-17
 # Type: MCP Server
 
@@ -21,4 +21,4 @@
 
 - Day 1 scaffold: no `start.ps1`/`start.bat` yet (no webapp/canvas server built). Run via `uv run python -m sketchboard_excalidraw_mcp.server` (stdio).
 - Three of four tools (`render_svg`, `mermaid_to_excalidraw`, `batch_render`) are explicit `not_implemented` stubs - see `docs/DESIGN.md` for the real build plan before assuming they work.
-- FastMCP version: see `pyproject.toml` (target: fastmcp>=3.2.0)
+- FastMCP version: see `pyproject.toml` (target: fastmcp>=3.4.4)

@@ -4,3 +4,11 @@ repos:
     hooks:
       - id: ruff
       - id: ruff-format
+  - repo: local
+    hooks:
+      - id: fleet-hygiene
+        name: Fleet hygiene (no em dash, no PowerShell &&)
+        entry: pwsh -NoProfile -File scripts/check-fleet-hygiene.ps1 -StagedOnly
+        language: system
+        pass_filenames: false
+        always_run: true
