@@ -1,0 +1,42 @@
+# sketchboard-excalidraw-mcp - full reference
+
+## What this is
+
+A fleet MCP server merging two upstream approaches: lesleslie/excalidraw-mcp
+(Python FastMCP canvas workbench, forked from yctimlin/mcp_excalidraw) as the
+base, plus a Python/Playwright reimplementation of
+bassimeledath/excalidraw-render-mcp's headless-Chromium rendering approach.
+
+## Real status as of day 1 scaffold (2026-07-17)
+
+Implemented and real:
+- FastMCP server shell (`sketchboard_excalidraw_mcp/server.py`)
+- `status` tool - reports which capability groups are wired up
+- uv/pyproject.toml, justfile, pytest suite (4 tests, all passing)
+- Port registration: 11101 (backend), 11102 (frontend)
+
+NOT implemented (registered as MCP tools returning `not_implemented`):
+- `render_svg` - headless Chromium render via Playwright
+- `mermaid_to_excalidraw` - wraps @excalidraw/mermaid-to-excalidraw
+- `batch_render` - browser-context-pooled batch rendering across repos
+- Canvas server bridge (TypeScript canvas server + React frontend, ported
+  from lesleslie's fork)
+- `.excalidrawlib` reusable component support
+- Tauri/NSIS desktop packaging
+
+## Tools
+
+| Tool | Status |
+|------|--------|
+| `status` | real |
+| `render_svg` | not_implemented (day 2) |
+| `mermaid_to_excalidraw` | not_implemented (day 2) |
+| `batch_render` | not_implemented (day 2/3) |
+
+## Fork sources
+
+- `D:\Dev\repos\external\excalidraw-mcp-lesleslie\` (base for canvas server)
+- `D:\Dev\repos\external\excalidraw-render-bassimeledath\` (headless render
+  architecture reference, not vendored as code)
+
+See docs/DESIGN.md for the full technical rationale behind each decision.

@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+node_modules/
+webapp/node_modules/
+webapp/dist/
+.env
+.env.local
+*.mcpb
+coverage.json
+pytest-results.xml
+
+# vendored JS bundle is checked in deliberately once day 2 lands - do not
+# ignore sketchboard_excalidraw_mcp/vendor/
+*.bak
