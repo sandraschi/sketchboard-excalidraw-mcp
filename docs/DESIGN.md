@@ -1,4 +1,4 @@
-# sketchboard-excalidraw-mcp: design and build plan
+﻿# sketchboard-excalidraw-mcp: design and build plan
 
 ## Merge architecture
 
@@ -79,7 +79,7 @@ while still being findable by search.
 - **Day 1** (this scaffold): fork/merge lesleslie as base, fleet
   standardization (uv, ruff, justfile, mcpb validate/pack scaffolding),
   FastMCP server shell with honest `not_implemented` tool stubs, port
-  registration (11101/11102).
+  registration (11107/11108).
 - **Day 2**: Playwright headless renderer (`render.py`) against a locally
   vendored excalidraw bundle, webapp scaffold (Vite/React/Tailwind), Mermaid
   conversion shim.

@@ -1,4 +1,4 @@
-# DS4 Assessment: sketchboard-excalidraw-mcp
+﻿# DS4 Assessment: sketchboard-excalidraw-mcp
 
 **Author**: DeepSeek V4 Flash  
 **Date**: 2026-07-17  
@@ -32,7 +32,7 @@ Ready for day-2 work. The six issues from the first pass have been resolved or e
 |------|------|------------------|
 | `GET /api/health` + diagnostics | Day 2 (with webapp) | `run_server.py` does `mcp.http_app()` - raw FastMCP HTTP, no REST routes. Health endpoint needs a Starlette `route()` or FastAPI wrapper. Add when the webapp needs a backend to proxy to. |
 | `.cursorrules` / `.windsurfrules` | Day 2 | Session context injection per `session_context_injection.md`. Skip until there are real tools to describe. |
-| Webapp (Vite/React/Tailwind) | Day 2 | Per DESIGN.md. Port 11102 registered but no code. |
+| Webapp (Vite/React/Tailwind) | Day 2 | Per DESIGN.md. Port 11108 registered but no code. |
 | Tauri/NSIS | Day 3 | Per DESIGN.md. No `native/` directory yet. |
 | `start.ps1` / `start.bat` | Day 2 (webapp) | No backend server to start yet (stdio-only for dev). |
 | Prefab UI surfaces | Day 2 | `prefab-ui` is a dep but no tool returns a `PrefabApp`. Add when render tools are real. |

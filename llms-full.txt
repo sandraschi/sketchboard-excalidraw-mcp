@@ -1,4 +1,4 @@
-# sketchboard-excalidraw-mcp - full reference
+﻿# sketchboard-excalidraw-mcp - full reference
 
 ## What this is
 
@@ -13,7 +13,7 @@ Implemented and real:
 - FastMCP server shell (`sketchboard_excalidraw_mcp/server.py`)
 - `status` tool - reports which capability groups are wired up
 - uv/pyproject.toml, justfile, pytest suite (4 tests, all passing)
-- Port registration: 11101 (backend), 11102 (frontend)
+- Port registration: 11107 (backend), 11108 (frontend)
 
 NOT implemented (registered as MCP tools returning `not_implemented`):
 - `render_svg` - headless Chromium render via Playwright

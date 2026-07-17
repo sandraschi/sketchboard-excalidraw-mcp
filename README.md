@@ -1,4 +1,4 @@
-# sketchboard-excalidraw-mcp
+﻿# sketchboard-excalidraw-mcp
 
 Excalidraw canvas authorship + headless-render MCP server. Slots next to
 [inkscape-mcp](https://github.com/sandraschi/inkscape-mcp) and
@@ -53,8 +53,8 @@ wholesale:
 
 | Port | Service |
 |------|---------|
-| 11101 | Backend (FastMCP HTTP `/mcp` + REST) |
-| 11102 | Frontend (Vite React canvas) |
+| 11107 | Backend (FastMCP HTTP `/mcp` + REST) |
+| 11108 | Frontend (Vite React canvas) |
 
 Registered in `mcp-central-docs/operations/WEBAPP_PORTS.md`.
 
