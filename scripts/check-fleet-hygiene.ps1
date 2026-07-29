@@ -47,7 +47,7 @@ $skipDirNames = @(
 # rule - that's not the same as a script using && as a command separator.
 # Self-exclude by filename from the && check only (still scanned for
 # em dash like everything else).
-$selfExcludeNames = @('check-unicode-safe.ps1', 'check-fleet-hygiene.ps1')
+$selfExcludeNames = @('check-unicode-safe.ps1', 'check-fleet-hygiene.ps1', 'vendor-fleet-hygiene-hook.ps1')
 
 function Get-CandidateFiles {
     if ($StagedOnly) {
