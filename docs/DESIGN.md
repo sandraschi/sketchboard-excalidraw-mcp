@@ -76,12 +76,22 @@ while still being findable by search.
 
 ## Build plan (realistic AI-assisted timeline)
 
-- **Day 1** (this scaffold): fork/merge lesleslie as base, fleet
-  standardization (uv, ruff, justfile, mcpb validate/pack scaffolding),
-  FastMCP server shell with honest `not_implemented` tool stubs, port
-  registration (11107/11108).
-- **Day 2**: Playwright headless renderer (`render.py`) against a locally
-  vendored excalidraw bundle, webapp scaffold (Vite/React/Tailwind), Mermaid
+- **Day 1** (done, corrected): fleet standardization (uv, ruff, justfile,
+  mcpb validate/pack scaffolding), FastMCP server shell with honest
+  `not_implemented` tool stubs, port registration. Note: this was a
+  clean-room scaffold, not an actual fork/merge of lesleslie - an earlier
+  version of this doc and the README claimed the merge had happened when it
+  hadn't. Both upstreams are cloned under `external/` for reference;
+  canvas-bridge code is not yet ported in.
+- **Day 2** (renderer done, rest pending): Playwright headless renderer
+  (`render.py`, `render_svg`/`render_png` tools) - ported from
+  bassimeledath/excalidraw-render-mcp's TS/agent-browser version. Still
+  loads the excalidraw JS bundle from esm.sh at runtime rather than a
+  vendored copy (needs a build step with real network access to fetch and
+  pin it - not done this pass, see Merge architecture above for why that
+  matters). Remaining: webapp scaffold (Vite/React/Tailwind), Mermaid
   conversion shim.
 - **Day 3**: Tauri/NSIS desktop packaging, `.excalidrawlib` support, docs +
-  demo GIF, batch-render queue.
+  demo GIF, batch-render queue, and the two open questions above (Node
+  sidecar vs PyInstaller, fork-diff against yctimlin) resolved before the
+  canvas bridge is ported.

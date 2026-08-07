@@ -13,10 +13,14 @@ recovery_options), per fleet Implementation Honesty Standard - not a silent no-o
 
 from __future__ import annotations
 
+import atexit
+import asyncio
 from typing import Annotated
 
 from fastmcp import FastMCP
 from pydantic import Field
+
+from sketchboard_excalidraw_mcp.render import RenderError, get_renderer, shutdown_renderer
 
 _READ_ONLY = {"readonly": True}
 
@@ -28,6 +32,22 @@ mcp = FastMCP(
         "render tools are designed to work standalone for batch use."
     ),
 )
+
+
+def _close_renderer_on_exit() -> None:
+    """Best-effort Chromium cleanup on process exit.
+
+    atexit runs outside any event loop, so this spins up a short-lived one
+    just to await the async close - fine for a one-shot shutdown, not a
+    pattern to reuse elsewhere in this codebase.
+    """
+    try:
+        asyncio.run(shutdown_renderer())
+    except Exception:
+        pass
+
+
+atexit.register(_close_renderer_on_exit)
 
 
 def _not_implemented(reason: str) -> dict:
@@ -58,7 +78,7 @@ def status() -> dict:
         "version": "0.1.0",
         "capabilities": {
             "canvas_bridge": "not_implemented",
-            "headless_render": "not_implemented",
+            "headless_render": "implemented (esm.sh CDN at runtime; local vendoring pending, see docs/DESIGN.md)",
             "mermaid_convert": "not_implemented",
             "excalidrawlib": "not_implemented",
             "batch_render": "not_implemented",
@@ -67,20 +87,59 @@ def status() -> dict:
 
 
 @mcp.tool()
-def render_svg(
+async def render_svg(
     elements_json: Annotated[str, Field(description="Excalidraw elements as a JSON array string.")],
     output_path: Annotated[str, Field(description="Path to write the output SVG file.")],
 ) -> dict:
-    """Render Excalidraw element JSON to SVG via headless Chromium (Playwright).
+    """Render Excalidraw element JSON to an SVG file via headless Chromium.
 
-    NOT IMPLEMENTED YET. Day 2 work: port bassimeledath's warm-Chromium
-    exportToSvg approach into sketchboard_excalidraw_mcp/render.py using a
-    locally vendored excalidraw JS bundle (no CDN dependency at runtime).
+    Ported from bassimeledath/excalidraw-render-mcp's renderer.ts. Accepts the
+    same shorthand element format (passed through convertToExcalidrawElements),
+    including optional cameraUpdate/viewportUpdate pseudo-elements to control
+    the exported viewBox. First call per process pays browser-launch cost
+    (a few seconds); later calls reuse the warm Chromium page.
+
+    Requires outbound network access to esm.sh on first render - the JS
+    bundle is not yet vendored locally (see docs/DESIGN.md).
 
     ## Return Format
-    {"success": False, "error": str, "error_type": "not_implemented", "suggestions": list[str]}
+    Success: {"success": True, "path": str, "width": int, "height": int,
+              "element_count": int, "input_count": int}
+    Failure: {"success": False, "error": str, "error_type": "render_error"}
+
+    ## Examples
+    render_svg(elements_json='[{"type":"rectangle","x":0,"y":0,"width":100,"height":80}]',
+               output_path="C:/temp/box.svg")
     """
-    return _not_implemented("Headless render pipeline lands day 2 (see docs/DESIGN.md).")
+    try:
+        result = await get_renderer().render_to_svg(elements_json, output_path)
+        return {"success": True, **result}
+    except RenderError as exc:
+        return {"success": False, "error": str(exc), "error_type": "render_error"}
+
+
+@mcp.tool()
+async def render_png(
+    elements_json: Annotated[str, Field(description="Excalidraw elements as a JSON array string.")],
+    output_path: Annotated[str, Field(description="Path to write the output PNG file.")],
+    scale: Annotated[float, Field(description="Output scale factor (2 = retina).")] = 2,
+) -> dict:
+    """Render Excalidraw element JSON to a PNG file via headless Chromium.
+
+    Same pipeline as render_svg, plus a screenshot of the rendered SVG node
+    at the given scale. Ported from bassimeledath/excalidraw-render-mcp's
+    renderToPng.
+
+    ## Return Format
+    Success: {"success": True, "path": str, "width": int, "height": int,
+              "element_count": int, "input_count": int}
+    Failure: {"success": False, "error": str, "error_type": "render_error"}
+    """
+    try:
+        result = await get_renderer().render_to_png(elements_json, output_path, scale=scale)
+        return {"success": True, **result}
+    except RenderError as exc:
+        return {"success": False, "error": str(exc), "error_type": "render_error"}
 
 
 @mcp.tool()

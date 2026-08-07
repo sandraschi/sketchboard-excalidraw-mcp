@@ -1,16 +1,15 @@
-from sketchboard_excalidraw_mcp.server import status, render_svg, mermaid_to_excalidraw, batch_render
+from sketchboard_excalidraw_mcp.server import (
+    batch_render,
+    mermaid_to_excalidraw,
+    status,
+)
 
 
-def test_status_reports_not_implemented_capabilities():
+def test_status_reports_render_as_implemented_with_caveat():
     result = status()
     assert result["server"] == "sketchboard-excalidraw-mcp"
-    assert result["capabilities"]["headless_render"] == "not_implemented"
-
-
-def test_render_svg_is_honest_about_not_being_implemented():
-    result = render_svg(elements_json="[]", output_path="out.svg")
-    assert result["success"] is False
-    assert result["error_type"] == "not_implemented"
+    assert result["capabilities"]["headless_render"].startswith("implemented")
+    assert result["capabilities"]["canvas_bridge"] == "not_implemented"
 
 
 def test_mermaid_to_excalidraw_is_honest_about_not_being_implemented():

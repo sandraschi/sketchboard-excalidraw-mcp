@@ -5,26 +5,32 @@ Excalidraw canvas authorship + headless-render MCP server. Slots next to
 [gimp-mcp](https://github.com/sandraschi/gimp-mcp) as the vector/raster/diagram
 trio in the fleet.
 
-**Status: day 1 scaffold.** Server shell, package layout, and fleet
-standardization are in place. Canvas bridging, headless rendering, Mermaid
-conversion, and batch rendering are registered as MCP tools but return
-`not_implemented` - see `docs/DESIGN.md` for what's real vs planned.
+**Status: day 2.** Server shell, package layout, and fleet standardization
+are in place. Headless rendering (`render_svg`/`render_png`) is real and
+tested. Canvas bridging, Mermaid conversion, and batch rendering are
+registered as MCP tools but return `not_implemented` - see `docs/DESIGN.md`
+for what's real vs planned.
 
 ## What this is
 
 A merge of two upstream approaches into one fleet-standard server:
 
-- **Canvas workbench** (base: forked from
+- **Canvas workbench** (planned base: fork of
   [lesleslie/excalidraw-mcp](https://github.com/lesleslie/excalidraw-mcp),
   itself built on [yctimlin/mcp_excalidraw](https://github.com/yctimlin/mcp_excalidraw)):
   Python FastMCP server + TypeScript canvas server + React frontend for live,
-  interactive diagram authorship.
-- **Headless rendering** (approach borrowed from
-  [bassimeledath/excalidraw-render-mcp](https://github.com/bassimeledath/excalidraw-render-mcp),
-  reimplemented in Python/Playwright rather than vendoring a second Node
-  stack): a warm Chromium instance rendering Excalidraw element JSON to
-  SVG/PNG via `exportToSvg`/`exportToBlob`, with the excalidraw JS bundle
-  vendored locally instead of loaded from a CDN.
+  interactive diagram authorship. **Not merged in yet** - both upstreams are
+  cloned for reference/cherry-picking under `D:\Dev\repos\external\`, but no
+  canvas-bridge code has been ported into this repo. See the fork-drift open
+  question in `docs/DESIGN.md` before that lands.
+- **Headless rendering** (real, implemented): ported from
+  [bassimeledath/excalidraw-render-mcp](https://github.com/bassimeledath/excalidraw-render-mcp)'s
+  TypeScript/agent-browser renderer into Python/Playwright, rather than
+  vendoring a second Node stack. A warm Chromium instance renders Excalidraw
+  element JSON to SVG/PNG via `exportToSvg`, reused across calls in the same
+  process. **Known gap:** still loads `@excalidraw/excalidraw` from esm.sh at
+  runtime rather than a locally vendored bundle, so it needs network access
+  on first render and isn't version-pinned yet.
 
 The two modes are deliberately decoupled: headless render tools work without
 the canvas server running (agent batch mode), while the canvas/Tauri app is
