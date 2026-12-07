@@ -18,3 +18,7 @@ pytest-results.xml
 # vendored JS bundle is checked in deliberately once day 2 lands - do not
 # ignore sketchboard_excalidraw_mcp/vendor/
 *.bak
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
